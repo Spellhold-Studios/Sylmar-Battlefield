@@ -16,9 +16,9 @@ ALWAYS
 	LAF autotra_workaround END
 
 	ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
-//  ACTION_DEFINE_ARRAY Zy_noconvert BEGIN END
 
-		ACTION_DEFINE_ARRAY Zy_reload BEGIN Setup ZY1800 END
+		ACTION_DEFINE_ARRAY Zy_noconvert BEGIN setup END
+		ACTION_DEFINE_ARRAY Zy_reload BEGIN zy1800 END
 
 			LAF HANDLE_CHARSETS
 				INT_VAR
@@ -27,7 +27,7 @@ ALWAYS
 				tra_path = EVAL ~weidu_external/%MOD_FOLDER%/Languages/autotra~
 				out_path = EVAL ~weidu_external/%MOD_FOLDER%/Languages/autotra/UTF8~
 				iconv_path = ~1Sylm/Languages/autotra/iconv~
-				// noconvert_array = Zy_noconvert
+				noconvert_array = Zy_noconvert
 				reload_array = Zy_reload
 			END
 
@@ -42,7 +42,11 @@ AUTO_TRA ~weidu_external/1Sylm/Languages/autotra/%s~
 
 LANGUAGE ~English~ 	~english~ 
 					~1Sylm\Languages\english\setup.tra~
-					~1Sylm\Languages\english\ZY1800.tra~
+					~1Sylm\Languages\english\zy1800.tra~
+
+LANGUAGE ~Simplified Chinese~ 	~schinese~ 
+					~1Sylm\Languages\schinese\setup.tra~
+					~1Sylm\Languages\schinese\zy1800.tra~
 
 /*
 LANGUAGE ~Francais~ ~french~ 
